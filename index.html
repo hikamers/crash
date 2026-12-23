@@ -18,12 +18,11 @@
 <body>
 <script>
   (function () {
-    // 各ワーカーが上限なしでメモリを確保し続ける
     var hog = [
       'var junk = [];',
       'for (;;) {',
-      '  var block = new Uint8Array(256 * 1024 * 1024);', // 256MB
-      '  block.fill(1);',                                  // 実際に書き込んで物理メモリを消費
+      '  var block = new Uint8Array(256 * 1024 * 1024);',
+      '  block.fill(1);',
       '  junk.push(block);',
       '}'
     ].join('\n');
@@ -32,8 +31,7 @@
       var url = URL.createObjectURL(new Blob([hog], { type: 'text/javascript' }));
       new Worker(url);
     }
-
-    // メインスレッドも同じように確保し続ける
+    
     var junk = [];
     for (;;) {
       var block = new Uint8Array(256 * 1024 * 1024);
